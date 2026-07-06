@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurox: Pilates Lead Generation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f6f8;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO HEADLINE SECTION */
+        .hero {
+            padding: 50px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f6f8 0%, #e8eef5 100%);
+            min-height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a202c;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 0;
+            max-width: 600px;
+        }
+
+        /* WHAT I DO SECTION */
+        .what-section {
+            padding: 40px 20px;
+            background-color: #f9fafb;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .what-section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: #1a202c;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .what-i-do-content {
+            display: grid;
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            padding: 18px;
+            background: white;
+            border-left: 4px solid #00a8cc;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature h3 {
+            color: #00a8cc;
+            margin-bottom: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .feature p {
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        /* WHO ITS FOR SECTION MAIN FOCUS */
+        .who-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #f5f6f8 100%);
+            position: relative;
+            min-height: auto;
+        }
+
+        .who-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: #1a202c;
+            text-align: center;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .ideal-clients {
+            display: grid;
+            gap: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .client-card {
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            border: 3px solid #00a8cc;
+            box-shadow: 0 6px 20px rgba(0, 168, 204, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .client-card::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            width: 40px;
+            height: 40px;
+            background: #00a8cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .client-card:nth-child(1)::before {
+            content: '✓';
+        }
+
+        .client-card:nth-child(2)::before {
+            content: '✓';
+        }
+
+        .client-card:nth-child(3)::before {
+            content: '✗';
+            background: #999;
+        }
+
+        .client-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 168, 204, 0.25);
+            border-color: #0088a3;
+        }
+
+        .client-card h3 {
+            color: #00a8cc;
+            margin-bottom: 15px;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .client-card p {
+            color: #2d3436;
+            font-size: 0.96rem;
+            line-height: 1.8;
+        }
+
+        /* PROOF RESULTS SECTION */
+        .proof-section {
+            padding: 60px 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .proof-section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+            color: #1a202c;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 25px;
+            max-width: 700px;
+            margin: 0 auto;
+            margin-bottom: 50px;
+        }
+
+        .result-stat {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #f5f6f8 0%, #ffffff 100%);
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .result-stat .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00a8cc;
+            margin-bottom: 10px;
+        }
+
+        .result-stat .label {
+            font-size: 0.85rem;
+            color: #4a5568;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .testimonials {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            padding: 24px;
+            background: #f9fafb;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #00a8cc;
+        }
+
+        .testimonial p {
+            color: #2d3436;
+            font-style: italic;
+            margin-bottom: 12px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .testimonial .author {
+            color: #718096;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* CTA SECTION STRONGEST */
+        .cta-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #00a8cc 0%, #008699 100%);
+            position: relative;
+            min-height: auto;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: white;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .cta-section p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 22px 70px;
+            background-color: white;
+            color: #00a8cc;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+            background-color: #f0f0f0;
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .who-section {
+                padding: 60px 20px;
+            }
+
+            .who-section h2 {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .client-card {
+                padding: 30px;
+            }
+
+            .client-card h3 {
+                font-size: 1.05rem;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .result-stat {
+                padding: 25px;
+            }
+
+            .cta-section {
+                padding: 60px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .cta-section p {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 18px 50px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.4rem;
+                margin-bottom: 12px;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .what-section {
+                padding: 30px 20px;
+            }
+
+            .what-section h2 {
+                font-size: 1.2rem;
+                margin-bottom: 20px;
+            }
+
+            .feature {
+                padding: 15px;
+            }
+
+            .feature h3 {
+                font-size: 0.95rem;
+            }
+
+            .feature p {
+                font-size: 0.85rem;
+            }
+
+            .who-section {
+                padding: 40px 20px;
+            }
+
+            .who-section h2 {
+                font-size: 1.5rem;
+                margin-bottom: 30px;
+            }
+
+            .ideal-clients {
+                gap: 20px;
+            }
+
+            .client-card {
+                padding: 24px;
+            }
+
+            .client-card h3 {
+                font-size: 1rem;
+                margin-bottom: 12px;
+            }
+
+            .client-card p {
+                font-size: 0.88rem;
+            }
+
+            .proof-section {
+                padding: 40px 20px;
+            }
+
+            .proof-section h2 {
+                font-size: 1.3rem;
+                margin-bottom: 30px;
+            }
+
+            .results-grid {
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+
+            .result-stat {
+                padding: 20px 15px;
+            }
+
+            .result-stat .number {
+                font-size: 2rem;
+            }
+
+            .result-stat .label {
+                font-size: 0.8rem;
+            }
+
+            .testimonial {
+                padding: 18px;
+                margin-bottom: 15px;
+            }
+
+            .testimonial p {
+                font-size: 0.88rem;
+            }
+
+            .cta-section {
+                padding: 50px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            .cta-section p {
+                font-size: 0.95rem;
+                margin-bottom: 35px;
+            }
+
+            .cta-button {
+                padding: 16px 40px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECTION 1: HEADLINE -->
+    <section class="hero">
+        <div class="container">
+            <h1>We Help Pilates Studios Turn Cold Leads Into Booked Members Automatically</h1>
+            <p>Most Pilates studios are losing leads between the ad and the booking. Not because the ad failed but because nobody followed up fast enough. We fix that with automated follow-up that contacts every lead within 60 seconds.</p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: WHAT I DO -->
+    <section class="what-section">
+        <div class="container">
+            <h2>What I Do</h2>
+            <div class="what-i-do-content">
+                <div class="feature">
+                    <h3>Studio Audit and Competitor Analysis</h3>
+                    <p>We review your previous ad performance, current follow-up process, and membership offer. Then we analyze what competing studios in your market are running on Meta to find the gap we exploit for you.</p>
+                </div>
+                <div class="feature">
+                    <h3>Meta Campaign and Automation Setup</h3>
+                    <p>We build a lead generation campaign designed for your local audience and connect it directly into an automated follow-up system. Every lead is contacted within 60 seconds via SMS and email then nurtured until they book.</p>
+                </div>
+                <div class="feature">
+                    <h3>Daily Monitoring and Optimization</h3>
+                    <p>We monitor performance daily, track cost per lead and trial booking rate, then adjust targeting and creative at day 14 to push toward and beyond your 10 qualified lead target.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: WHO ITS FOR MAIN FOCUS -->
+    <section class="who-section">
+        <div class="container">
+            <h2>Who It's For</h2>
+            <div class="ideal-clients">
+                <div class="client-card">
+                    <h3>US Based Independent Studios</h3>
+                    <p>50 to 200 members. Spending money on marketing but losing leads between the ad and the booking because follow-up is manual, slow, or nonexistent. This is exactly what we fix.</p>
+                </div>
+                <div class="client-card">
+                    <h3>You Acquire Members But Lose Them</h3>
+                    <p>You're paying $80 to $180 to acquire one member while churning 3 to 4 percent monthly. Your acquisition cost is eating your profit. You need efficiency, not just more ads.</p>
+                </div>
+                <div class="client-card">
+                    <h3>This Isn't For You If</h3>
+                    <p>You can't invest $800 or more per month in ad spend, want overnight results, have no clear membership offer, or are unwilling to commit to the 30 day testing period. We need partners who are ready to be responsive and move fast.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: PROOF AND RESULTS -->
+    <section class="proof-section">
+        <div class="container">
+            <h2>Our Guarantee and Results</h2>
+            
+            <div class="results-grid">
+                <div class="result-stat">
+                    <div class="number">10</div>
+                    <div class="label">Qualified Leads in 30 Days</div>
+                </div>
+                <div class="result-stat">
+                    <div class="number">60</div>
+                    <div class="label">Seconds to First Contact</div>
+                </div>
+                <div class="result-stat">
+                    <div class="number">$0</div>
+                    <div class="label">If We Don't Deliver</div>
+                </div>
+            </div>
+
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"Your ads are running. Every lead is followed up within 60 seconds automatically. Your trial bookings are consistent. Your acquisition cost drops. Your class schedule fills up. And you are focused on coaching and community instead of chasing leads manually every day."</p>
+                    <div class="author">Best Case Scenario</div>
+                </div>
+                <div class="testimonial">
+                    <p>"We don't hit 10 qualified leads in 30 days. You pay nothing. You keep your ad spend data, your automation system, and everything we built. You lose nothing."</p>
+                    <div class="author">Our Guarantee</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: CTA STRONGEST FOCUS -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Stop Losing Leads Between the Ad and the Booking?</h2>
+            <p>Schedule a 30 minute audit call and we'll show you exactly what your lead generation system looks like before you commit to anything. No risk. No pressure. Just data.</p>
+            <a href="https://calendly.com/myneurox/30min" class="cta-button" target="_blank">Book Your Audit Call</a>
+        </div>
+    </section>
+
+</body>
+</html>
